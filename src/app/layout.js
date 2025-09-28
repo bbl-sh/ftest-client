@@ -18,10 +18,15 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="antialiased bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50">
-        <Navbar />
-        {children}
+    <html lang="en" className="h-full">
+      <body className="h-full bg-white antialiased">
+        <div className="min-h-screen flex flex-col bg-white">
+          <Navbar />
+          {/* if fixed, add padding-top on main below */}
+          <main className="flex-1 pt-24 bg-white">{children}</main>
+          {/* optional footer to keep bottom white even on very short pages */}
+          <footer className="bg-white" />
+        </div>
       </body>
     </html>
   );
